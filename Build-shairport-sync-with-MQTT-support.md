@@ -9,9 +9,9 @@ This is a tested path on Raspbian `stretch`
 sudo apt update
 sudo apt upgrade
 # install deps 
-sudo apt install -y build-essential git screen xmltoman autoconf automake libtool libdaemon-dev \
-    libpopt-dev libconfig-dev libasound2-dev avahi-daemon libavahi-client-dev libssl-dev \
-    libsoxr-dev  libsndfile1-dev libmosquitto-dev
+sudo apt install -y build-essential git screen xmltoman autoconf automake \
+    libtool libdaemon-dev libpopt-dev libconfig-dev libasound2-dev avahi-daemon \
+    libavahi-client-dev libssl-dev libsoxr-dev  libsndfile1-dev libmosquitto-dev
 ```
 
 ### use the source, Todd
