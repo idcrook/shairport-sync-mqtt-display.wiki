@@ -62,9 +62,9 @@ metadata =
 mqtt =
 {
 	enabled = "yes";
-	hostname = "rpi"; // Hostname of the MQTT Broker
+	hostname = "mqttbrokerhost"; // Hostname of the MQTT Broker
 	port = 1883;
-	topic = "shairport-sync/rpi"; //MQTT topic where this instance of shairport-sync should publish. If not set, the general.name value is used.
+	topic = "shairport-sync/rpih1"; //MQTT topic where this instance of shairport-sync should publish. If not set, the general.name value is used.
 	publish_parsed = "yes"; //whether to publish a small (but useful) subset of metadata under human-understandable topics
 	publish_cover = "yes"; //whether to publish the cover over mqtt in binary form. This may lead to a bit of load on the broker
 	enable_remote = "yes"; //whether to remote control via MQTT. RC is available under `topic`/remote.
