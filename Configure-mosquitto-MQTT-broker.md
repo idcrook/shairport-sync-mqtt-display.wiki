@@ -11,7 +11,10 @@
 And the flask `app.py` can join them. 
 A Raspberry Pi 2 or 3 works fine.
 
-This page assumes flask webserver app is configured to run as a `systemd` service, as described in  - [[Build shairport-sync with MQTT support|Build-shairport-sync-with-MQTT-support]].
+This page assumes
+
+ -  flask webserver app is configured to run as a `systemd` service, as described in comments in [shairport-sync_web.service file for /etc](https://github.com/idcrook/shairport-sync-mqtt-display/blob/master/python-flask-socketio-server/etc/shairport-sync_web.service)
+ - [[Build shairport-sync with MQTT support|Build-shairport-sync-with-MQTT-support]] is up and working.
 
 ## mosquitto config
 
