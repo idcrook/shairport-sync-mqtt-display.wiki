@@ -9,7 +9,7 @@
 
 `shairport-sync` and `mosquitto` can both be running on the same host. 
 And the flask `app.py` can join them. 
-Raspberry Pi Model Bs 2 or 3 work fine.
+A Raspberry Pi 2 or 3 works fine.
 
 This page assumes flask webserver app is configured to run as a `systemd` service, as described in  - [[Build shairport-sync with MQTT support|Build-shairport-sync-with-MQTT-support]].
 
