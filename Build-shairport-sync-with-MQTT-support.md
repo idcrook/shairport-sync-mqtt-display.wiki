@@ -69,9 +69,10 @@ mqtt =
 	publish_cover = "yes"; //whether to publish the cover over mqtt in binary form. This may lead to a bit of load on the broker
 	enable_remote = "yes"; //whether to remote control via MQTT. RC is available under `topic`/remote.
 }
-
-
 ```
+
+ - *hostname* `mqttbrokerhost` may need an entry in `/etc/hosts`
+ - *topic* needs to be consistent with topic configured for `app.py`
 
 ## systemd startup
 
