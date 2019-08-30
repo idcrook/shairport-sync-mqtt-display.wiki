@@ -1,7 +1,7 @@
 This is a tested path on Raspbian `stretch`
 
 
-## pre-reqs 
+## pre-reqs to build
 
 [https://github.com/mikebrady/shairport-sync/blob/master/INSTALL.md](https://github.com/mikebrady/shairport-sync/blob/master/INSTALL.md)
 
@@ -16,6 +16,8 @@ sudo apt install -y build-essential git screen xmltoman autoconf automake \
 
 ### use the source, Todd
 
+Clone the `shairport-sync` repo if you haven't already
+
 ```bash
 ### screen or tmux is useful for slow builds
 # ￼screen 
@@ -25,7 +27,7 @@ cd shairport-sync
 ```
 
 
-## build with systemd, metadata and MQTT support
+## build `shairport-sync` with systemd, metadata and MQTT support
 
 ```bash
 cd ~/projects/shairport-sync
@@ -41,7 +43,7 @@ make
 sudo make install
 ```
 
-## configure
+## configure `shairport-sync` config file
 
 ```bash
 # edit to configure /etc/shairport.conf  (See below)
@@ -74,7 +76,7 @@ mqtt =
  - *hostname* `mqttbrokerhost` may need an entry in `/etc/hosts`
  - *topic* needs to be consistent with topic configured for `app.py`
 
-## systemd startup
+## systemd startup for `shairport-sync` service
 
 ```bash
 less /lib/systemd/system/shairport-sync.service
