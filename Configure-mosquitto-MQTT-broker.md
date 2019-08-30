@@ -1,8 +1,92 @@
-# basic mosquitto config
+
+## hosts in example
+
+| hostname | role |
+| --- | --- |
+| `rpih1` | `shairport-sync` client |
+| `mqttbrokerhost ` | MQTT broker (`mosquitto`) |
+| `flaskhost` | `app.py` host |
+
+`shairport-sync` and `mosquitto` can both be running on the same host. 
+And the flask `app.py` can join them. 
+Raspberry Pi Model Bs 2 or 3 work fine.
+
+This page assumes flask webserver app is configured to run as a `systemd` service, as described.
+
+## mosquitto config
+
+`/etc/mosquitto/conf.d/mosquitto.conf`
+
+### most basic config
+
+Not very secure. Listens on default port, to any client which connects.
+
+```
+# mosquitto.conf
+
+user mosquitto
+max_queued_messages 200
+message_size_limit 0
+allow_duplicate_messages false
+connection_messages true
+log_timestamp true
+
+# Defaults to error, warning, notice and information
+# debug, error, warning, notice, information, subscribe, unsubscribe, websockets, none, all
+#log_type all
+#log_type debug
+
+#autosave_interval 900
+# Set to 10800 seconds (3 hours)
+##autosave_interval 10800
+##autosave_on_changes false
+
+# `autosave_on_changes` changes `autosave_interval` to mean: number of
+#     subscription changes, retained messages received and queued messages
+autosave_interval 8000
+autosave_on_changes true
+
+########################################
+# new in mosquitto 1.5
+########################################
+per_listener_settings true
+
+# #######################################
+# # TCP MQTT listener
+# #######################################
+listener 1883
+allow_anonymous true
+```
+
+## Using mosquitto systemd service
 
 
+```
+# mqttbrokerhost
+sudo systemctl status mosquitto
+sudo systemctl enable mosquitto
+sudo systemctl start mosquitto
+sudo systemctl restart mosquitto
+journalctl -u mosquitto
 
-## testing 
+# mosquitto log file lives elsewhere, and has restrictive permissions
+sudo zless /var/log/mosquitto/mosquitto.log
+```
+
+#### Looking at other components
+
+```
+# rpih1
+sudo systemctl status shairport-sync   
+
+# flaskhost
+sudo systemctl status shairport-sync_web@pi.service
+journalctl -u shairport-sync_web@pi.service
+```
+
+By default, the running flask web app will be visible at http://flaskhost:8080
+
+## Testing 
 
 This assumes the mosquitto MQTT clients (`mosquitto_sub`/`mosquitto_pub`) are installed on your system (package `mosquitto-clients` on Raspbian)
 
