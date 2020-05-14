@@ -76,6 +76,13 @@ mqtt =
  - *hostname* `mqttbrokerhost` may need an entry in `/etc/hosts`
  - *topic* needs to be consistent with topic configured for `app.py`
 
+#### Debug steps
+
+```shell
+# if outputting sound from this Pi, can list sound cards
+aplay -l
+```
+
 ## systemd startup for `shairport-sync` service
 
 ```bash
