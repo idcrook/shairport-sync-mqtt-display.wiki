@@ -4,17 +4,18 @@
 | hostname | role |
 | --- | --- |
 | `rpih1` | `shairport-sync` client |
-| `mqttbrokerhost ` | MQTT broker (`mosquitto`) |
+| `mqttbrokerhost` | MQTT broker (`mosquitto`) |
 | `flaskhost` | `app.py` host |
 
-`shairport-sync` and `mosquitto` can both be running on the same host. 
-And the flask `app.py` can join them. 
-A Raspberry Pi 2 or 3 works fine.
+- `shairport-sync` and `mosquitto` can both be running on the same host (i.e., `rpih1` == `mqttbrokerhost`).
+- And the flask `app.py` can join them. 
+
+A single Raspberry Pi Model 2 B or 3 B works great.
 
 This page assumes
 
- -  flask webserver app is configured to run as a `systemd` service, as described in comments in [shairport-sync_web.service file for /etc](https://github.com/idcrook/shairport-sync-mqtt-display/blob/master/python-flask-socketio-server/etc/shairport-sync_web.service)
- - [[Build shairport-sync with MQTT support|Build-shairport-sync-with-MQTT-support]] is up and working.
+ -  flask webserver app is configured to run as a `systemd` service, as described in comments in [shairport-sync_web.service file for /etc](https://github.com/idcrook/shairport-sync-mqtt-display/blob/main/python-flask-socketio-server/etc/shairport-sync_web.service)
+ - [[Build shairport-sync with MQTT support|Build-shairport-sync-with-MQTT-support-on-Raspberry-Pi]] is up and working.
 
 ## mosquitto config
 
